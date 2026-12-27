@@ -1,0 +1,36 @@
+# Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0
+description: |
+  Where Firmoire keeps its modules. Nothing else may use these areas: Zephyr's image, and
+  other partitions, must be somewhere else. See PORTING.md and GUIDE.md, "How many slots?".
+
+compatible: "firmoire,memory"
+
+properties:
+  registry:
+    type: int
+    required: true
+    description: address of two erase units for the registry
+  registry-sector-size:
+    type: int
+    required: true
+    description: size of each of them
+  slots:
+    type: int
+    required: true
+    description: address of the first module slot
+  slot-size:
+    type: int
+    required: true
+    description: a whole number of erase units
+  slot-count:
+    type: int
+    required: true
+  write-size:
+    type: int
+    description: |
+      What the flash writes at once: 4, 8, 16 or 32. By default the write-block-size of
+      zephyr,flash, at least 4.
+  module-ram:
+    type: phandle
+    required: true
+    description: memory region for the variables of modules

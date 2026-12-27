@@ -1,0 +1,24 @@
+# Without mbedTLS, fingerprint cannot be installed.
+install: needs module 2 v1 or newer
+a needed module is missing
+install: module 2 v1 -> slot
+--- boot ---
+loader: starting module 2 v1 from slot
+install: module 3 v1 -> slot
+--- boot ---
+app: fingerprint of abc = 0 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+# fingerprint v2 has to wait for mbedTLS v2.
+install: needs module 2 v2 or newer
+install: module 2 v2 -> slot
+--- boot ---
+loader: starting module 2 v2 from slot
+app: fingerprint of abc = 0 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+install: module 3 v2 -> slot
+--- boot ---
+loader: starting module 2 v2 from slot
+loader: starting module 3 v2 from slot
+app: fingerprint of abc = 0 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+core: mbedTLS v2, fingerprint v2
+!FAULT
+!skipped
+!marked bad

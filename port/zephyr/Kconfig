@@ -1,0 +1,35 @@
+# Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0
+config FIRMOIRE_OSAL_HEAP
+	int "Memory for tasks, queues and modules, in bytes"
+	default 65536
+	help
+	  With FIRMOIRE_PROTECT at least 40000, and up to 32 KB more can result, see heap.ld.
+
+config FIRMOIRE_PROTECT
+	bool "Tasks from modules run in user mode"
+	default y if CPU_HAS_MPU
+	select USERSPACE
+	select DYNAMIC_OBJECTS
+	select APPLICATION_DEFINED_SYSCALL
+	select HW_STACK_PROTECTION
+	select CPU_HAS_CUSTOM_FIXED_SOC_MPU_REGIONS if SOC_SERIES_STM32F7X # mpu_regions.c
+	select ARM_SECURE_BUSFAULT_HARDFAULT_NMI if ARM_SECURE_FIRMWARE # else bus faults go to the non-secure state, where there is no firmware
+	select ARM_STORE_EXC_RETURN if ARM_SECURE_FIRMWARE # else the next thread inherits the state of a task that has left the secure one
+	help
+	  They can only write to their own memory. One that does something forbidden, or hangs, is
+	  stopped without a reset. Costs about 1.5 KB of RAM for each task, and flash.
+
+if FIRMOIRE_PROTECT
+# An MPU region of an ARMv8-M need not be aligned to its size: there, one heap is enough
+config FIRMOIRE_OSAL_AREA
+	depends on !ARMV8_M_MAINLINE
+	int "Part of FIRMOIRE_OSAL_HEAP for large heaps of tasks: a multiple of 32768"
+	default 32768
+	help
+	  A task with TLS needs 32 KB, one with lwIP 16 KB.
+
+config MAX_DOMAIN_PARTITIONS
+	default 8
+endif
+
+source "Kconfig.zephyr"

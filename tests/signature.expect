@@ -1,0 +1,6 @@
+rejected: bad signature
+rejected: bad signature
+install: module 1 v1 -> slot
+, 0 failed
+!FAIL
+!FAULT

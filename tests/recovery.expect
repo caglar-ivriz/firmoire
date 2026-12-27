@@ -1,0 +1,34 @@
+--- boot 1 ---
+test: install ok
+--- boot 2 ---
+loader: module 2 v1 init failed
+--- boot 3 ---
+loader: starting module 2 v1
+--- boot 4 ---
+loader: module 2 v1 init failed
+--- boot 5 ---
+loader: starting module 2 v1
+--- boot 6 ---
+core: FAULT
+--- boot 7 ---
+core: FAULT
+--- boot 8 ---
+loader: no usable version
+test: usable=0
+--- boot 9 ---
+loader: starting module 2 v1
+test: usable=1
+test: install ok
+--- boot 10 ---
+loader: starting module 2 v2
+--- boot 11 ---
+loader: starting module 2 v2
+--- boot 12 ---
+loader: module 2 v2 marked bad: never confirmed
+loader: starting module 2 v1
+test: install refused
+test: install ok
+--- boot 13 ---
+loader: starting module 2 v2
+test: usable=1
+!v1 marked bad

@@ -1,0 +1,13 @@
+install: module 2 v1
+--- boot ---
+loader: starting module 2 v1
+Mbed TLS 3.6
+self-test: done, module confirmed
+stress:
+connections:
+inside module code
+random:
+heap after deinit: 0 bytes leaked, 0 mutexes left
+, 0 failed
+!FAIL
+!FAULT

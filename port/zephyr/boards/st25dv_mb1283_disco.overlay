@@ -1,0 +1,66 @@
+/* Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0 */
+/* The same memory map as port/stm32f405/board.h: boot stub in sector 0, registry in 1 and 2,
+ * image in 4 and 5, slots in 6 to 11. */
+/delete-node/ &ccm0; /* first, because one below has the same address */
+
+/ {
+	chosen {
+		zephyr,flash-controller = &flash;
+		zephyr,code-partition = &firmoire_image;
+	};
+	aliases { watchdog0 = &iwdg; };
+
+	firmoire: firmoire {
+		compatible = "firmoire,memory";
+		registry = <0x08004000>;
+		registry-sector-size = <0x4000>;
+		slots = <0x08040000>;
+		slot-size = <0x20000>;
+		slot-count = <6>;
+		module-ram = <&firmoire_ram>;
+	};
+	firmoire_boot: memory@8000000 {
+		compatible = "zephyr,memory-region";
+		reg = <0x08000000 0x4000>;
+		zephyr,memory-region = "FIRMOIRE_BOOT";
+	};
+	/* The core-coupled RAM */
+	firmoire_ram: memory@10000000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x10000000 0x8000>;
+		zephyr,memory-region = "FIRMOIRE_RAM";
+	};
+	firmoire_kept: memory@10008000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x10008000 0x8000>;
+		zephyr,memory-region = "FIRMOIRE_KEPT";
+	};
+};
+
+&flash0 {
+	write-block-size = <4>;
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		firmoire_image: partition@10000 {
+			label = "firmoire-image";
+			reg = <0x10000 0x30000>;
+		};
+	};
+};
+
+/* Landscape, with the orientation and colors of port/stm32f405/lcd.c */
+&ili9341 {
+	pixel-format = <PANEL_PIXEL_FORMAT_RGB_565X>;
+	rotation = <90>;
+	h-mirror;
+	/delete-property/ v-mirror;
+	/delete-property/ red-blue-swap;
+};
+
+&iwdg { status = "okay"; };
+&rng { status = "okay"; };
+&adc123_common { st,adc-prescaler = <4>; status = "okay"; };
+&adc1 { pinctrl-0 = <&adc1_in0_pa0>; pinctrl-names = "default"; status = "okay"; };
+&die_temp { status = "okay"; };

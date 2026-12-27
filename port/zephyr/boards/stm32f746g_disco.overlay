@@ -1,0 +1,65 @@
+/* Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0 */
+/* The same memory map as port/stm32f746/board.h: boot stub in sector 0, registry in 1 and 2,
+ * image in 4, slots in 5 to 7. */
+/ { chosen { /delete-property/ zephyr,dtcm; }; };
+/delete-node/ &dtcm; /* first, because one below has the same address */
+
+/ {
+	chosen {
+		zephyr,flash-controller = &flash;
+		zephyr,code-partition = &firmoire_image;
+	};
+	aliases { watchdog0 = &iwdg; };
+
+	firmoire: firmoire {
+		compatible = "firmoire,memory";
+		registry = <0x08008000>;
+		registry-sector-size = <0x8000>;
+		slots = <0x08040000>;
+		slot-size = <0x40000>;
+		slot-count = <3>;
+		module-ram = <&firmoire_ram>;
+	};
+	firmoire_boot: memory@8000000 {
+		compatible = "zephyr,memory-region";
+		reg = <0x08000000 0x8000>;
+		zephyr,memory-region = "FIRMOIRE_BOOT";
+	};
+	/* DTCM is not cached */
+	firmoire_ram: memory@20000000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x20000000 0x8000>;
+		zephyr,memory-region = "FIRMOIRE_RAM";
+	};
+	firmoire_kept: memory@20008000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x20008000 0x8000>;
+		zephyr,memory-region = "FIRMOIRE_KEPT";
+	};
+};
+
+&flash0 {
+	write-block-size = <4>;
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		firmoire_image: partition@20000 {
+			label = "firmoire-image";
+			reg = <0x20000 0x20000>;
+		};
+	};
+};
+
+/* The external flash may hold other data, which the board's default partitions would overwrite. */
+/delete-node/ &slot1_partition;
+/delete-node/ &storage_partition;
+/delete-node/ &n25q128a1;
+/delete-node/ &ext_memory;
+&quadspi { status = "disabled"; };
+
+&iwdg { status = "okay"; };
+&rng { status = "okay"; };
+&adc123_common { st,adc-prescaler = <4>; status = "okay"; };
+&adc1 { pinctrl-0 = <&adc1_in0_pa0>; pinctrl-names = "default"; status = "okay"; };
+&die_temp { status = "okay"; };

@@ -1,0 +1,21 @@
+install: module 2 v1
+--- boot ---
+loader: starting module 2 v1
+Mbed TLS 3.6
+crypto: done
+handshake 1:
+handshake 4:
+peak heap
+wrong hostname: client -9984
+other CA: client -9984
+not yet valid: client -9984
+expired: client -9984
+clock not set: client -9984
+edge cases: done
+lost writes: done
+reseed: at each of
+handshake 5:
+after deinit: 0 heap bytes, 0 mutexes
+, 0 failed
+!FAIL:
+!FAULT

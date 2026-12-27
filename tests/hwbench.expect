@@ -1,0 +1,9 @@
+erase a slot, all zero:
+new code at the same address: 1234
+random:
+install mbedTLS:
+start mbedTLS, first time:
+100 KB of SHA-256:
+hwbench: done
+!FAIL
+!FAULT

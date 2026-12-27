@@ -1,0 +1,4 @@
+/* Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0 */
+/* STM32F746G-DISCO with the slots in the external flash: 0x90800000 to 0x90A00000. The rest is left alone, because it may hold other data. */
+&firmoire { slots = <0x90800000>; slot-size = <0x10000>; slot-count = <32>; };
+&quadspi_memory { /delete-property/ zephyr,memory-attr; }; /* mpu_regions.c has a region for it that can be opened */

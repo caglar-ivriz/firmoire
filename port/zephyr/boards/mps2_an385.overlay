@@ -1,0 +1,33 @@
+/* Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0 */
+/* QEMU. The same memory map as port/qemu_mps2/board.h */
+#include <zephyr/dt-bindings/memory-attr/memory-attr-arm.h>
+/ {
+	firmoire: firmoire {
+		compatible = "firmoire,memory";
+		registry = <0x00080000>;
+		registry-sector-size = <0x1000>;
+		slots = <0x00100000>;
+		slot-size = <0x10000>;
+		slot-count = <16>;
+		module-ram = <&firmoire_ram>;
+	};
+	/* Tasks without privileges run code from here. On chips with the slots in their own flash, Zephyr allows that already */
+	firmoire_slots: memory@100000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x00100000 0x100000>;
+		zephyr,memory-region = "FIRMOIRE_SLOTS";
+		zephyr,memory-attr = <DT_MEM_ARM_MPU_FLASH>;
+	};
+	firmoire_ram: memory@20200000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x20200000 0x40000>;
+		zephyr,memory-region = "FIRMOIRE_RAM";
+	};
+	firmoire_kept: memory@20300000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x20300000 0x1000>;
+		zephyr,memory-region = "FIRMOIRE_KEPT";
+	};
+};
+&sram0 { reg = <0x20000000 0x100000>; };
+&flash0 { reg = <0x00000000 0x80000>; };

@@ -1,0 +1,16 @@
+install: module 8 v1
+--- boot ---
+contains Mbed TLS 3.6.8
+ok: SHA-256 in pieces
+ok: HMAC
+ok: AES-GCM
+ok: decrypted again
+ok: a wrong tag is noticed
+ok: ECDSA signature
+ok: and it is good
+ok: but not for something else
+ok: Base64
+ok: all memory given back
+ok: not confirmed before all this works
+!FAIL
+!FAULT

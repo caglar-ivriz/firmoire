@@ -1,0 +1,15 @@
+--- boot ---
+install: module 1 v1 -> slot 0
+--- boot ---
+app: add=105
+install: module 1 v7 -> slot 1
+# v7 never returns from init: only the watchdog can end these two boots
+--- boot ---
+loader: starting module 1 v7
+--- boot ---
+loader: starting module 1 v7
+--- boot ---
+loader: module 1 v7 marked bad: never confirmed
+loader: starting module 1 v1
+app: add=105
+core: done

@@ -1,0 +1,4 @@
+install: module 2 v1
+--- boot ---
+Mbed TLS 3.6.8 sha256(abc)=0 0xba...0xad
+!FAULT

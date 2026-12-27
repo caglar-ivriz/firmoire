@@ -1,0 +1,22 @@
+# Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0
+# Mbed TLS as a module with its own functions, also those that no firmware uses yet. See GUIDE.md, "A library with its original functions".
+id 8
+contains MBEDTLS_VERSION_STRING_FULL
+
+source ../../third_party/mbedtls/library/*.c
+include ../../third_party/mbedtls/include
+include ../mbedtls
+define MBEDTLS_CONFIG_FILE="config.h"
+setup setup.c
+
+header mbedtls/sha256.h mbedtls/md.h mbedtls/aes.h mbedtls/gcm.h mbedtls/base64.h
+header mbedtls/ecp.h mbedtls/ecdsa.h mbedtls/ecdh.h mbedtls/bignum.h
+header crypto_random.h
+
+export mbedtls_sha256*
+export mbedtls_md_hmac* mbedtls_md_info_from_type
+export mbedtls_aes_* mbedtls_gcm_*
+export mbedtls_base64_*
+export mbedtls_ecdsa_* mbedtls_ecdh_* mbedtls_ecp_*
+export mbedtls_mpi_*
+export crypto_random

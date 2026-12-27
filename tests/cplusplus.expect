@@ -1,0 +1,8 @@
+install: module 4 v1
+--- boot ---
+loader: starting module 4 v1
+app: 13 Hello, board.
+app: 15 Merhaba, board!
+app: -1 no such language
+app: 0 blocks left
+!FAULT

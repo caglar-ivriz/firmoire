@@ -1,0 +1,41 @@
+--- boot ---
+app: no module
+install: module 1 v1 -> slot 0
+test: power cut
+--- boot ---
+app: no module
+install: module 1 v1 -> slot 0
+--- boot ---
+loader: starting module 1 v1
+app: counter add=105 sub=104 ticks=3
+install: module 1 v2 -> slot 1
+--- boot ---
+loader: starting module 1 v2
+app: counter add=150 sub=140 ticks=3
+install: module 1 v3 -> slot 2
+# v3 crashes in init twice
+--- boot ---
+loader: starting module 1 v3
+core: FAULT
+--- boot ---
+loader: starting module 1 v3
+core: FAULT
+--- boot ---
+loader: module 1 v3 marked bad: never confirmed
+loader: starting module 1 v2
+app: counter add=150 sub=140 ticks=3
+install: module 1 v4 -> slot 2
+# v4 returns an error from init twice
+--- boot ---
+loader: starting module 1 v4
+loader: module 1 v4 init failed
+--- boot ---
+loader: starting module 1 v4
+loader: module 1 v4 init failed
+--- boot ---
+loader: module 1 v4 marked bad: never confirmed
+loader: starting module 1 v2
+app: counter add=150 sub=140 ticks=3
+rejected: bad payload CRC
+rejected: incompatible ABI
+core: done

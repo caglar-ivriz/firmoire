@@ -1,0 +1,34 @@
+/* Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0 */
+/* QEMU, a Cortex-M33 in the secure state. As port/qemu_an505/board.h, but at the secure address of the same memory */
+#include <zephyr/dt-bindings/memory-attr/memory-attr-arm.h>
+/ {
+	firmoire: firmoire {
+		compatible = "firmoire,memory";
+		registry = <0x10080000>;
+		registry-sector-size = <0x1000>;
+		slots = <0x10100000>;
+		slot-size = <0x10000>;
+		slot-count = <16>;
+		write-size = <16>; /* a simulated flash that takes each unit only once */
+		module-ram = <&firmoire_ram>;
+	};
+	/* Read-only for everybody, as Zephyr does it with the flash of a chip */
+	firmoire_slots: memory@10100000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x10100000 0x100000>;
+		zephyr,memory-region = "FIRMOIRE_SLOTS";
+		zephyr,memory-attr = <DT_MEM_ARM_MPU_FLASH>;
+	};
+	firmoire_ram: memory@38200000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x38200000 0x40000>;
+		zephyr,memory-region = "FIRMOIRE_RAM";
+	};
+	firmoire_kept: memory@38300000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x38300000 0x1000>;
+		zephyr,memory-region = "FIRMOIRE_KEPT";
+	};
+};
+&ssram1 { reg = <0x10000000 0x80000>; };
+&ssram2_3 { reg = <0x38000000 0x100000>; };

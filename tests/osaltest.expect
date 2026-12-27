@@ -1,0 +1,33 @@
+!FAIL
+ok: the first task runs, with its argument
+ok: mutex and queue
+ok: a finished task gives back its memory at once
+ok: os_task_self
+ok: a task with higher priority runs at once
+ok: others wait for the CPU
+ok: priorities decide the order
+ok: tasks with equal priority take turns
+ok: unused stack
+ok: os_sleep takes the right time
+ok: a waiting task is neither ready nor finished
+ok: os_wake ends os_wait
+ok: os_wait without os_wake takes its time
+ok: an earlier os_wake counts
+ok: a mutex keeps others out
+ok: a free mutex is nobody's
+ok: a locked mutex is mine
+ok: a mutex of another task is not mine
+ok: a mutex passes on the priority
+ok: raising to a priority that it has changes nothing
+ok: a raised task runs before others, until it lowers itself
+ok: and then goes on when it can
+ok: an empty queue
+ok: a full queue
+ok: items arrive complete and in order
+ok: no memory: NULL
+ok: no memory for a task or a queue
+ok: memory is cleared and aligned
+ok: critical sections keep others out, and can be nested
+ok: no memory lost
+ok: queue and mutex are given back
+osaltest: this OSAL is fine

@@ -1,0 +1,7 @@
+/* Copyright 2026 Caglar Ivriz. SPDX-License-Identifier: Apache-2.0 */
+// flags: -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=softfp
+#include "firmoire_abi.h"
+float v = 1.5f; int use(const void *c) { v = v * (float)(int)c; return (int)v; }
+static int init(const core_api_t *c) { return use(c) != 0; }
+static void deinit(void) {}
+const module_entry_t module_entry = { init, deinit, 0 };

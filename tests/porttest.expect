@@ -1,0 +1,38 @@
+# Every check must be reached: a list, because a port could also stop in the middle and start again
+!FAIL
+--- stage 0 ---
+ok: sizes
+ok: registry and slots are apart
+ok: firmware is outside of both
+ok: RAM of modules is not used by the firmware
+ok: RAM of modules: words, bytes, unaligned words
+ok: erase
+ok: erased memory reads as ones
+ok: program
+ok: what was programmed can be read
+ok: erasing a slot leaves its neighbours
+ok: the registry sectors are erased separately
+ok: refuses other addresses
+ok: firmware is unchanged
+ok: code runs in a slot
+ok: code runs in a slot
+ok: malloc
+ok: SysTick interrupts
+--- stage 1 ---
+ok: .noinit survives
+ok: .data and .bss
+test: power cut
+--- stage 2 ---
+ok: flash_power_cut_after
+the next fault is intended
+core: FAULT
+crash: 
+--- stage 3 ---
+ok: a fault leads to a reset
+ok: after which all registers and the stack are still known
+ok: until they are no longer needed
+ok: no reset while the watchdog is fed
+hanging
+--- stage 4 ---
+ok: the watchdog ends a hang
+porttest: this port is fine

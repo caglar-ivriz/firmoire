@@ -1,0 +1,806 @@
+{
+ "id": 8,
+ "functions": [
+  [
+   "mbedtls_sha256",
+   "*int:4(*unsigned char:1, unsigned int:4, *unsigned char:1, int:4)"
+  ],
+  [
+   "mbedtls_sha256_clone",
+   "*void(*struct mbedtls_sha256_context, *struct mbedtls_sha256_context)"
+  ],
+  [
+   "mbedtls_sha256_finish",
+   "*int:4(*struct mbedtls_sha256_context, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_sha256_free",
+   "*void(*struct mbedtls_sha256_context)"
+  ],
+  [
+   "mbedtls_sha256_init",
+   "*void(*struct mbedtls_sha256_context)"
+  ],
+  [
+   "mbedtls_sha256_starts",
+   "*int:4(*struct mbedtls_sha256_context, int:4)"
+  ],
+  [
+   "mbedtls_sha256_update",
+   "*int:4(*struct mbedtls_sha256_context, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_md_hmac",
+   "*int:4(*struct mbedtls_md_info_t, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_md_hmac_finish",
+   "*int:4(*struct mbedtls_md_context_t, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_md_hmac_reset",
+   "*int:4(*struct mbedtls_md_context_t)"
+  ],
+  [
+   "mbedtls_md_hmac_starts",
+   "*int:4(*struct mbedtls_md_context_t, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_md_hmac_update",
+   "*int:4(*struct mbedtls_md_context_t, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_md_info_from_type",
+   "**struct mbedtls_md_info_t(mbedtls_md_type_t)"
+  ],
+  [
+   "mbedtls_aes_crypt_ecb",
+   "*int:4(*struct mbedtls_aes_context, int:4, *unsigned char:1, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_aes_free",
+   "*void(*struct mbedtls_aes_context)"
+  ],
+  [
+   "mbedtls_aes_init",
+   "*void(*struct mbedtls_aes_context)"
+  ],
+  [
+   "mbedtls_aes_setkey_dec",
+   "*int:4(*struct mbedtls_aes_context, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_aes_setkey_enc",
+   "*int:4(*struct mbedtls_aes_context, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_gcm_auth_decrypt",
+   "*int:4(*struct mbedtls_gcm_context, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned char:1, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_gcm_crypt_and_tag",
+   "*int:4(*struct mbedtls_gcm_context, int:4, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned char:1, *unsigned char:1, unsigned int:4, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_gcm_finish",
+   "*int:4(*struct mbedtls_gcm_context, *unsigned char:1, unsigned int:4, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_gcm_free",
+   "*void(*struct mbedtls_gcm_context)"
+  ],
+  [
+   "mbedtls_gcm_init",
+   "*void(*struct mbedtls_gcm_context)"
+  ],
+  [
+   "mbedtls_gcm_setkey",
+   "*int:4(*struct mbedtls_gcm_context, mbedtls_cipher_id_t, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_gcm_starts",
+   "*int:4(*struct mbedtls_gcm_context, int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_gcm_update",
+   "*int:4(*struct mbedtls_gcm_context, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned int:4)"
+  ],
+  [
+   "mbedtls_gcm_update_ad",
+   "*int:4(*struct mbedtls_gcm_context, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_base64_decode",
+   "*int:4(*unsigned char:1, unsigned int:4, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_base64_encode",
+   "*int:4(*unsigned char:1, unsigned int:4, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecdsa_can_do",
+   "*int:4(mbedtls_ecp_group_id)"
+  ],
+  [
+   "mbedtls_ecdsa_free",
+   "*void(*struct mbedtls_ecp_keypair)"
+  ],
+  [
+   "mbedtls_ecdsa_from_keypair",
+   "*int:4(*struct mbedtls_ecp_keypair, *struct mbedtls_ecp_keypair)"
+  ],
+  [
+   "mbedtls_ecdsa_genkey",
+   "*int:4(*struct mbedtls_ecp_keypair, mbedtls_ecp_group_id, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdsa_init",
+   "*void(*struct mbedtls_ecp_keypair)"
+  ],
+  [
+   "mbedtls_ecdsa_read_signature",
+   "*int:4(*struct mbedtls_ecp_keypair, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecdsa_read_signature_restartable",
+   "*int:4(*struct mbedtls_ecp_keypair, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *void)"
+  ],
+  [
+   "mbedtls_ecdsa_sign",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *unsigned char:1, unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdsa_sign_det_ext",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *unsigned char:1, unsigned int:4, mbedtls_md_type_t, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdsa_sign_det_restartable",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *unsigned char:1, unsigned int:4, mbedtls_md_type_t, *int:4(*void, *unsigned char:1, unsigned int:4), *void, *void)"
+  ],
+  [
+   "mbedtls_ecdsa_sign_restartable",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *unsigned char:1, unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void, *int:4(*void, *unsigned char:1, unsigned int:4), *void, *void)"
+  ],
+  [
+   "mbedtls_ecdsa_verify",
+   "*int:4(*struct mbedtls_ecp_group, *unsigned char:1, unsigned int:4, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_ecdsa_verify_restartable",
+   "*int:4(*struct mbedtls_ecp_group, *unsigned char:1, unsigned int:4, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_mpi, *void)"
+  ],
+  [
+   "mbedtls_ecdsa_write_signature",
+   "*int:4(*struct mbedtls_ecp_keypair, mbedtls_md_type_t, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdsa_write_signature_restartable",
+   "*int:4(*struct mbedtls_ecp_keypair, mbedtls_md_type_t, *unsigned char:1, unsigned int:4, *unsigned char:1, unsigned int:4, *unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void, *void)"
+  ],
+  [
+   "mbedtls_ecdh_calc_secret",
+   "*int:4(*struct mbedtls_ecdh_context, *unsigned int:4, *unsigned char:1, unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdh_can_do",
+   "*int:4(mbedtls_ecp_group_id)"
+  ],
+  [
+   "mbedtls_ecdh_compute_shared",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdh_free",
+   "*void(*struct mbedtls_ecdh_context)"
+  ],
+  [
+   "mbedtls_ecdh_gen_public",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdh_get_grp_id",
+   "*mbedtls_ecp_group_id(*struct mbedtls_ecdh_context)"
+  ],
+  [
+   "mbedtls_ecdh_get_params",
+   "*int:4(*struct mbedtls_ecdh_context, *struct mbedtls_ecp_keypair, mbedtls_ecdh_side)"
+  ],
+  [
+   "mbedtls_ecdh_init",
+   "*void(*struct mbedtls_ecdh_context)"
+  ],
+  [
+   "mbedtls_ecdh_make_params",
+   "*int:4(*struct mbedtls_ecdh_context, *unsigned int:4, *unsigned char:1, unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdh_make_public",
+   "*int:4(*struct mbedtls_ecdh_context, *unsigned int:4, *unsigned char:1, unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecdh_read_params",
+   "*int:4(*struct mbedtls_ecdh_context, **unsigned char:1, *unsigned char:1)"
+  ],
+  [
+   "mbedtls_ecdh_read_public",
+   "*int:4(*struct mbedtls_ecdh_context, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecdh_setup",
+   "*int:4(*struct mbedtls_ecdh_context, mbedtls_ecp_group_id)"
+  ],
+  [
+   "mbedtls_ecp_check_privkey",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_ecp_check_pub_priv",
+   "*int:4(*struct mbedtls_ecp_keypair, *struct mbedtls_ecp_keypair, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_check_pubkey",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_copy",
+   "*int:4(*struct mbedtls_ecp_point, *struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_curve_info_from_grp_id",
+   "**struct mbedtls_ecp_curve_info(mbedtls_ecp_group_id)"
+  ],
+  [
+   "mbedtls_ecp_curve_info_from_name",
+   "**struct mbedtls_ecp_curve_info(*char:1)"
+  ],
+  [
+   "mbedtls_ecp_curve_info_from_tls_id",
+   "**struct mbedtls_ecp_curve_info(short unsigned int:2)"
+  ],
+  [
+   "mbedtls_ecp_curve_list",
+   "**struct mbedtls_ecp_curve_info()"
+  ],
+  [
+   "mbedtls_ecp_export",
+   "*int:4(*struct mbedtls_ecp_keypair, *struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_gen_key",
+   "*int:4(mbedtls_ecp_group_id, *struct mbedtls_ecp_keypair, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_gen_keypair",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_gen_keypair_base",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_gen_privkey",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_mpi, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_get_type",
+   "*mbedtls_ecp_curve_type(*struct mbedtls_ecp_group)"
+  ],
+  [
+   "mbedtls_ecp_group_copy",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_group)"
+  ],
+  [
+   "mbedtls_ecp_group_free",
+   "*void(*struct mbedtls_ecp_group)"
+  ],
+  [
+   "mbedtls_ecp_group_init",
+   "*void(*struct mbedtls_ecp_group)"
+  ],
+  [
+   "mbedtls_ecp_group_load",
+   "*int:4(*struct mbedtls_ecp_group, mbedtls_ecp_group_id)"
+  ],
+  [
+   "mbedtls_ecp_grp_id_list",
+   "**mbedtls_ecp_group_id()"
+  ],
+  [
+   "mbedtls_ecp_is_zero",
+   "*int:4(*struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_keypair_calc_public",
+   "*int:4(*struct mbedtls_ecp_keypair, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_keypair_free",
+   "*void(*struct mbedtls_ecp_keypair)"
+  ],
+  [
+   "mbedtls_ecp_keypair_get_group_id",
+   "*mbedtls_ecp_group_id(*struct mbedtls_ecp_keypair)"
+  ],
+  [
+   "mbedtls_ecp_keypair_init",
+   "*void(*struct mbedtls_ecp_keypair)"
+  ],
+  [
+   "mbedtls_ecp_mul",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_ecp_mul_restartable",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *int:4(*void, *unsigned char:1, unsigned int:4), *void, *void)"
+  ],
+  [
+   "mbedtls_ecp_muladd",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_muladd_restartable",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *struct mbedtls_mpi, *struct mbedtls_ecp_point, *void)"
+  ],
+  [
+   "mbedtls_ecp_point_cmp",
+   "*int:4(*struct mbedtls_ecp_point, *struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_point_free",
+   "*void(*struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_point_init",
+   "*void(*struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_point_read_binary",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_point_read_string",
+   "*int:4(*struct mbedtls_ecp_point, int:4, *char:1, *char:1)"
+  ],
+  [
+   "mbedtls_ecp_point_write_binary",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, int:4, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_read_key",
+   "*int:4(mbedtls_ecp_group_id, *struct mbedtls_ecp_keypair, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_set_public_key",
+   "*int:4(mbedtls_ecp_group_id, *struct mbedtls_ecp_keypair, *struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_set_zero",
+   "*int:4(*struct mbedtls_ecp_point)"
+  ],
+  [
+   "mbedtls_ecp_tls_read_group",
+   "*int:4(*struct mbedtls_ecp_group, **unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_tls_read_group_id",
+   "*int:4(*mbedtls_ecp_group_id, **unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_tls_read_point",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, **unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_tls_write_group",
+   "*int:4(*struct mbedtls_ecp_group, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_tls_write_point",
+   "*int:4(*struct mbedtls_ecp_group, *struct mbedtls_ecp_point, int:4, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_write_key",
+   "*int:4(*struct mbedtls_ecp_keypair, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_write_key_ext",
+   "*int:4(*struct mbedtls_ecp_keypair, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_ecp_write_public_key",
+   "*int:4(*struct mbedtls_ecp_keypair, int:4, *unsigned int:4, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_add_abs",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_add_int",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, long int:4)"
+  ],
+  [
+   "mbedtls_mpi_add_mpi",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_bitlen",
+   "*unsigned int:4(*struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_cmp_abs",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_cmp_int",
+   "*int:4(*struct mbedtls_mpi, long int:4)"
+  ],
+  [
+   "mbedtls_mpi_cmp_mpi",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_copy",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_div_int",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, long int:4)"
+  ],
+  [
+   "mbedtls_mpi_div_mpi",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_exp_mod",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_fill_random",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_mpi_free",
+   "*void(*struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_gcd",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_get_bit",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_grow",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_init",
+   "*void(*struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_inv_mod",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_lsb",
+   "*unsigned int:4(*struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_lset",
+   "*int:4(*struct mbedtls_mpi, long int:4)"
+  ],
+  [
+   "mbedtls_mpi_lt_mpi_ct",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_mod_int",
+   "*int:4(*long unsigned int:4, *struct mbedtls_mpi, long int:4)"
+  ],
+  [
+   "mbedtls_mpi_mod_mpi",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_mul_int",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, long unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_mul_mpi",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_random",
+   "*int:4(*struct mbedtls_mpi, long int:4, *struct mbedtls_mpi, *int:4(*void, *unsigned char:1, unsigned int:4), *void)"
+  ],
+  [
+   "mbedtls_mpi_read_binary",
+   "*int:4(*struct mbedtls_mpi, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_read_binary_le",
+   "*int:4(*struct mbedtls_mpi, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_read_string",
+   "*int:4(*struct mbedtls_mpi, int:4, *char:1)"
+  ],
+  [
+   "mbedtls_mpi_safe_cond_assign",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, unsigned char:1)"
+  ],
+  [
+   "mbedtls_mpi_safe_cond_swap",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, unsigned char:1)"
+  ],
+  [
+   "mbedtls_mpi_set_bit",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4, unsigned char:1)"
+  ],
+  [
+   "mbedtls_mpi_shift_l",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_shift_r",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_shrink",
+   "*int:4(*struct mbedtls_mpi, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_size",
+   "*unsigned int:4(*struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_sub_abs",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_sub_int",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, long int:4)"
+  ],
+  [
+   "mbedtls_mpi_sub_mpi",
+   "*int:4(*struct mbedtls_mpi, *struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_swap",
+   "*void(*struct mbedtls_mpi, *struct mbedtls_mpi)"
+  ],
+  [
+   "mbedtls_mpi_write_binary",
+   "*int:4(*struct mbedtls_mpi, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_write_binary_le",
+   "*int:4(*struct mbedtls_mpi, *unsigned char:1, unsigned int:4)"
+  ],
+  [
+   "mbedtls_mpi_write_string",
+   "*int:4(*struct mbedtls_mpi, int:4, *char:1, unsigned int:4, *unsigned int:4)"
+  ],
+  [
+   "crypto_random",
+   "*int:4(*void, *unsigned char:1, unsigned int:4)"
+  ]
+ ],
+ "types": {
+  "mbedtls_cipher_id_t": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_CIPHER_ID_NONE": 0,
+    "MBEDTLS_CIPHER_ID_NULL": 1,
+    "MBEDTLS_CIPHER_ID_AES": 2,
+    "MBEDTLS_CIPHER_ID_DES": 3,
+    "MBEDTLS_CIPHER_ID_3DES": 4,
+    "MBEDTLS_CIPHER_ID_CAMELLIA": 5,
+    "MBEDTLS_CIPHER_ID_ARIA": 6,
+    "MBEDTLS_CIPHER_ID_CHACHA20": 7
+   }
+  },
+  "mbedtls_ecdh_side": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_ECDH_OURS": 0,
+    "MBEDTLS_ECDH_THEIRS": 1
+   }
+  },
+  "mbedtls_ecdh_variant": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_ECDH_VARIANT_NONE": 0,
+    "MBEDTLS_ECDH_VARIANT_MBEDTLS_2_0": 1
+   }
+  },
+  "mbedtls_ecp_curve_type": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_ECP_TYPE_NONE": 0,
+    "MBEDTLS_ECP_TYPE_SHORT_WEIERSTRASS": 1,
+    "MBEDTLS_ECP_TYPE_MONTGOMERY": 2
+   }
+  },
+  "mbedtls_ecp_group_id": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_ECP_DP_NONE": 0,
+    "MBEDTLS_ECP_DP_SECP192R1": 1,
+    "MBEDTLS_ECP_DP_SECP224R1": 2,
+    "MBEDTLS_ECP_DP_SECP256R1": 3,
+    "MBEDTLS_ECP_DP_SECP384R1": 4,
+    "MBEDTLS_ECP_DP_SECP521R1": 5,
+    "MBEDTLS_ECP_DP_BP256R1": 6,
+    "MBEDTLS_ECP_DP_BP384R1": 7,
+    "MBEDTLS_ECP_DP_BP512R1": 8,
+    "MBEDTLS_ECP_DP_CURVE25519": 9,
+    "MBEDTLS_ECP_DP_SECP192K1": 10,
+    "MBEDTLS_ECP_DP_SECP224K1": 11,
+    "MBEDTLS_ECP_DP_SECP256K1": 12,
+    "MBEDTLS_ECP_DP_CURVE448": 13
+   }
+  },
+  "mbedtls_md_type_t": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_MD_NONE": 0,
+    "MBEDTLS_MD_MD5": 3,
+    "MBEDTLS_MD_RIPEMD160": 4,
+    "MBEDTLS_MD_SHA1": 5,
+    "MBEDTLS_MD_SHA224": 8,
+    "MBEDTLS_MD_SHA256": 9,
+    "MBEDTLS_MD_SHA384": 10,
+    "MBEDTLS_MD_SHA512": 11,
+    "MBEDTLS_MD_SHA3_224": 16,
+    "MBEDTLS_MD_SHA3_256": 17,
+    "MBEDTLS_MD_SHA3_384": 18,
+    "MBEDTLS_MD_SHA3_512": 19
+   }
+  },
+  "mbedtls_operation_t": {
+   "size": 1,
+   "values": {
+    "MBEDTLS_OPERATION_NONE": -1,
+    "MBEDTLS_DECRYPT": 0,
+    "MBEDTLS_ENCRYPT": 1
+   }
+  },
+  "struct mbedtls_aes_context": {
+   "size": 280,
+   "members": [
+    "0 private_nr int:4",
+    "4 private_rk_offset unsigned int:4",
+    "8 private_buf [68]long unsigned int:4"
+   ]
+  },
+  "struct mbedtls_cipher_context_t": {
+   "size": 56,
+   "members": [
+    "0 private_cipher_info *struct mbedtls_cipher_info_t",
+    "4 private_key_bitlen int:4",
+    "8 private_operation mbedtls_operation_t",
+    "9 private_unprocessed_data [16]unsigned char:1",
+    "28 private_unprocessed_len unsigned int:4",
+    "32 private_iv [16]unsigned char:1",
+    "48 private_iv_size unsigned int:4",
+    "52 private_cipher_ctx *void"
+   ]
+  },
+  "struct mbedtls_cipher_info_t": {
+   "size": 8,
+   "members": [
+    "0 private_name *char:1",
+    "4 private_block_size unsigned int:4 bits [None, 27] 5",
+    "4 private_iv_size unsigned int:4 bits [None, 24] 3",
+    "4 private_key_bitlen unsigned int:4 bits [None, 20] 4",
+    "4 private_mode unsigned int:4 bits [None, 16] 4",
+    "4 private_type unsigned int:4 bits [None, 8] 8",
+    "4 private_flags unsigned int:4 bits [None, 6] 2",
+    "4 private_base_idx unsigned int:4 bits [None, 1] 5"
+   ]
+  },
+  "struct mbedtls_ecdh_context": {
+   "size": 164,
+   "members": [
+    "0 private_point_format unsigned char:1",
+    "1 private_grp_id mbedtls_ecp_group_id",
+    "2 private_var mbedtls_ecdh_variant",
+    "4 private_ctx {\"size\": 160, \"members\": [\"0 private_mbed_ecdh struct mbedtls_ecdh_context_mbed\"]}"
+   ]
+  },
+  "struct mbedtls_ecdh_context_mbed": {
+   "size": 160,
+   "members": [
+    "0 private_grp struct mbedtls_ecp_group",
+    "96 private_d struct mbedtls_mpi",
+    "104 private_Q struct mbedtls_ecp_point",
+    "128 private_Qp struct mbedtls_ecp_point",
+    "152 private_z struct mbedtls_mpi"
+   ]
+  },
+  "struct mbedtls_ecp_curve_info": {
+   "size": 12,
+   "members": [
+    "0 grp_id mbedtls_ecp_group_id",
+    "2 tls_id short unsigned int:2",
+    "4 bit_size short unsigned int:2",
+    "8 name *char:1"
+   ]
+  },
+  "struct mbedtls_ecp_group": {
+   "size": 96,
+   "members": [
+    "0 id mbedtls_ecp_group_id",
+    "4 P struct mbedtls_mpi",
+    "12 A struct mbedtls_mpi",
+    "20 B struct mbedtls_mpi",
+    "28 G struct mbedtls_ecp_point",
+    "52 N struct mbedtls_mpi",
+    "60 pbits unsigned int:4",
+    "64 nbits unsigned int:4",
+    "68 private_h unsigned int:4",
+    "72 private_modp *int:4(*struct mbedtls_mpi)",
+    "76 private_t_pre *int:4(*struct mbedtls_ecp_point, *void)",
+    "80 private_t_post *int:4(*struct mbedtls_ecp_point, *void)",
+    "84 private_t_data *void",
+    "88 private_T *struct mbedtls_ecp_point",
+    "92 private_T_size unsigned int:4"
+   ]
+  },
+  "struct mbedtls_ecp_keypair": {
+   "size": 128,
+   "members": [
+    "0 private_grp struct mbedtls_ecp_group",
+    "96 private_d struct mbedtls_mpi",
+    "104 private_Q struct mbedtls_ecp_point"
+   ]
+  },
+  "struct mbedtls_ecp_point": {
+   "size": 24,
+   "members": [
+    "0 private_X struct mbedtls_mpi",
+    "8 private_Y struct mbedtls_mpi",
+    "16 private_Z struct mbedtls_mpi"
+   ]
+  },
+  "struct mbedtls_gcm_context": {
+   "size": 384,
+   "members": [
+    "0 private_cipher_ctx struct mbedtls_cipher_context_t",
+    "56 private_H [16][2]long long unsigned int:8",
+    "312 private_len long long unsigned int:8",
+    "320 private_add_len long long unsigned int:8",
+    "328 private_base_ectr [16]unsigned char:1",
+    "344 private_y [16]unsigned char:1",
+    "360 private_buf [16]unsigned char:1",
+    "376 private_mode unsigned char:1",
+    "377 private_acceleration unsigned char:1"
+   ]
+  },
+  "struct mbedtls_md_context_t": {
+   "size": 12,
+   "members": [
+    "0 private_md_info *struct mbedtls_md_info_t",
+    "4 private_md_ctx *void",
+    "8 private_hmac_ctx *void"
+   ]
+  },
+  "struct mbedtls_mpi": {
+   "size": 8,
+   "members": [
+    "0 private_p *long unsigned int:4",
+    "4 private_s short int:2",
+    "6 private_n short unsigned int:2"
+   ]
+  },
+  "struct mbedtls_sha256_context": {
+   "size": 104,
+   "members": [
+    "0 private_buffer [64]unsigned char:1",
+    "64 private_total [2]long unsigned int:4",
+    "72 private_state [8]long unsigned int:4"
+   ]
+  }
+ }
+}
